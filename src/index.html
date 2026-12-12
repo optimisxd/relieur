@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relieur</title>
+<link rel="stylesheet" href="styles.css">
+<script src="vendor/jszip.min.js"></script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo">RELIEUR<span class="cur">_</span></span>
+    <span class="tag">traduire · nettoyer · remettre en page tes EPUB</span>
+  </div>
+  <div class="ver" id="ver">v1.0</div>
+</header>
+
+<main class="grid">
+  <section class="panel steps">
+    <!-- 1. livre -->
+    <div class="step" id="step-book">
+      <h2><span class="n">01</span> Livre</h2>
+      <label class="drop" id="drop">
+        <input type="file" id="file" accept=".epub,application/epub+zip" hidden>
+        <div class="drop-in">
+          <div class="drop-ico">⇣</div>
+          <div><b>Glisse un EPUB ici</b> ou clique pour le choisir</div>
+        </div>
+      </label>
+      <div class="book hidden" id="book">
+        <div class="book-main">
+          <div class="book-title" id="b-title"></div>
+          <div class="book-sub" id="b-sub"></div>
+        </div>
+        <div class="badges" id="b-badges"></div>
+        <button class="ghost small" id="b-change">Changer</button>
+      </div>
+    </div>
+
+    <!-- 2. action -->
+    <div class="step" id="step-action">
+      <h2><span class="n">02</span> Action</h2>
+      <div class="seg" id="action">
+        <button data-v="translate" class="on">Traduire</button>
+        <button data-v="clean">Nettoyer un bilingue</button>
+        <button data-v="restyle">Mise en page seule</button>
+      </div>
+
+      <div class="sub" id="opt-translate">
+        <div class="row">
+          <label class="field"><span>Langue d’origine</span><select id="src-lang"></select></label>
+          <span class="arrow">→</span>
+          <label class="field"><span>Langue cible</span><select id="tgt-lang"></select></label>
+        </div>
+        <div class="engines" id="engine">
+          <button class="engine on" data-v="google">
+            <b>Google Traduction</b><small>Gratuit, rapide, sans clé. Peut ralentir si on abuse.</small>
+          </button>
+          <button class="engine" data-v="ollama">
+            <b>Ollama (IA locale)</b><small>Gratuit, illimité, privé. Plus lent, meilleur style avec un bon modèle.</small>
+          </button>
+        </div>
+        <div class="ollama hidden" id="ollama-box">
+          <div class="row">
+            <label class="field grow"><span>Adresse d’Ollama</span><input id="ol-url" placeholder="http://localhost:11434" spellcheck="false"></label>
+            <button class="ghost" id="ol-test">Connecter</button>
+          </div>
+          <div class="row">
+            <label class="field grow"><span>Modèle</span><select id="ol-model"><option value="">— connecte-toi d’abord —</option></select></label>
+          </div>
+          <p class="hint" id="ol-status">Ollama tourne sur un autre PC ? Mets son adresse IP (ex. 192.168.1.20) et lance Ollama là-bas avec <code>OLLAMA_HOST=0.0.0.0</code>.</p>
+        </div>
+        <div class="row">
+          <span class="label">Résultat</span>
+          <div class="seg small" id="tr-output">
+            <button data-v="target" class="on">Traduction seule</button>
+            <button data-v="bilingual">Bilingue</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sub hidden" id="opt-clean">
+        <p class="hint" id="clean-hint">Pour les EPUB déjà traduits par Ebook Translator (Calibre), où chaque paragraphe existe en deux langues.</p>
+        <div class="row">
+          <span class="label">Garder</span>
+          <div class="seg small" id="cl-output">
+            <button data-v="target" class="on">La traduction</button>
+            <button data-v="source">L’original</button>
+            <button data-v="bilingual">Les deux, propre</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="row hidden" id="order-row">
+        <span class="label">Ordre</span>
+        <div class="seg small" id="order">
+          <button data-v="tr-first" class="on">Traduction d’abord</button>
+          <button data-v="src-first">Original d’abord</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. mise en page -->
+    <div class="step" id="step-layout">
+      <h2><span class="n">03</span> Mise en page</h2>
+      <div class="themes" id="themes"></div>
+      <div class="settings" id="settings">
+        <div class="row">
+          <span class="label">Taille</span>
+          <div class="seg small" id="size">
+            <button data-v="petit">Petit</button>
+            <button data-v="normal" class="on">Normal</button>
+            <button data-v="grand">Grand</button>
+          </div>
+        </div>
+        <div class="row">
+          <span class="label">Interligne</span>
+          <input type="range" id="lh" min="1.3" max="2.1" step="0.05" value="1.55">
+          <span class="val" id="lh-v">1.55</span>
+        </div>
+        <div class="row">
+          <span class="label">Paragraphes</span>
+          <div class="seg small" id="paras">
+            <button data-v="retrait" class="on">Retrait</button>
+            <button data-v="espace">Espacés</button>
+          </div>
+        </div>
+        <div class="row toggles">
+          <label class="tog"><input type="checkbox" id="justify" checked><span></span>Texte justifié</label>
+          <label class="tog"><input type="checkbox" id="typo" checked><span></span>Typographie auto (« », espaces insécables…)</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. lancer -->
+    <div class="step" id="step-run">
+      <button class="go" id="go" disabled>Choisis d’abord un EPUB</button>
+      <div class="run hidden" id="run">
+        <div class="bar"><div class="fill" id="fill"></div></div>
+        <div class="run-info"><span id="r-msg">…</span><span id="r-count"></span></div>
+        <div class="run-actions">
+          <button class="ghost small" id="cancel">Annuler</button>
+        </div>
+      </div>
+      <div class="done hidden" id="done">
+        <div class="done-msg">✓ <span id="d-msg">Terminé</span></div>
+        <div class="row">
+          <button class="go small" id="save">Enregistrer l’EPUB…</button>
+          <button class="ghost small" id="again">Recommencer</button>
+        </div>
+      </div>
+      <div class="error hidden" id="err"></div>
+    </div>
+  </section>
+
+  <section class="panel preview">
+    <div class="pv-head">
+      <h2>Aperçu</h2>
+      <div class="seg small" id="pv-mode">
+        <button data-v="jour" class="on">Jour</button>
+        <button data-v="sepia">Sépia</button>
+        <button data-v="nuit">Nuit</button>
+      </div>
+    </div>
+    <div class="tablet" id="tablet">
+      <iframe id="pv" title="Aperçu de la mise en page"></iframe>
+    </div>
+    <p class="hint center" id="pv-note">Aperçu indicatif : ta liseuse appliquera ses propres marges.</p>
+  </section>
+</main>
+</body>
+</html>

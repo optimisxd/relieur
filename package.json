@@ -1,0 +1,15 @@
+{
+  "name": "relieur",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Traduire, nettoyer et remettre en page des EPUB",
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.9.0"
+  },
+  "type": "module"
+}
