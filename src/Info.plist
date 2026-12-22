@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleName</key><string>Récure</string>
+<key>CFBundleDisplayName</key><string>Récure</string>
+<key>CFBundleExecutable</key><string>Recure</string>
+<key>CFBundleIdentifier</key><string>io.github.optimisxd.recure</string>
+<key>CFBundleIconFile</key><string>Recure</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleShortVersionString</key><string>1.0</string>
+<key>CFBundleVersion</key><string>1</string>
+<key>CFBundleDevelopmentRegion</key><string>fr</string>
+<key>LSMinimumSystemVersion</key><string>12.0</string>
+<key>NSHighResolutionCapable</key><true/>
+<key>NSPrincipalClass</key><string>NSApplication</string>
+<key>NSDesktopFolderUsageDescription</key><string>Pour mesurer la taille des fichiers de ton Bureau.</string>
+<key>NSDocumentsFolderUsageDescription</key><string>Pour mesurer la taille de tes documents.</string>
+<key>NSDownloadsFolderUsageDescription</key><string>Pour trouver les vieux installateurs dans Téléchargements.</string>
+<key>NSRemovableVolumesUsageDescription</key><string>Pour mesurer la taille des fichiers.</string>
+</dict></plist>
