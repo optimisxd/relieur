@@ -25,7 +25,9 @@ jobs:
           open /tmp/t/Recure.app
           sleep 12
           pgrep -x Recure
-          screencapture -x build/ecran.png || true
+          screencapture -x build/ecran.png
+          xcrun clang -fobjc-arc tests/lire.m -framework Cocoa -framework Vision -o build/lire && build/lire build/ecran.png | tee build/texte
+          grep -q 'gigas' build/texte && grep -q 'libres sur' build/texte
           osascript -e 'tell application id "io.github.optimisxd.recure" to quit' || pkill -x Recure
           sleep 2
           ! pgrep -x Recure
